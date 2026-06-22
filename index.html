@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarareá — Adiviná el tema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>TARARE<span>Á</span></h1>
+      <div class="tagline">Adiviná el tema con la menor cantidad de segundos posible</div>
+    </div>
+    <nav>
+      <button id="tabPlayBtn" class="active">Jugar</button>
+      <button id="tabLibBtn">Mi lista</button>
+    </nav>
+  </header>
+
+  <!-- PLAY PANEL -->
+  <section id="panelPlay" class="panel active">
+
+    <div id="emptyState" class="empty-state" style="display:none;">
+      Todavía no tenés canciones cargadas.<br>
+      Andá a <b>"Mi lista"</b> y agregá al menos algunas para poder jugar.
+    </div>
+
+    <div id="gameArea">
+      <div class="deck">
+        <div class="platter-area">
+          <div class="vinyl" id="vinyl">
+            <div class="label"></div>
+          </div>
+          <div class="tonearm" id="tonearm">
+            <svg viewBox="0 0 120 120">
+              <circle cx="96" cy="24" r="7" fill="#2c2832"/>
+              <line x1="96" y1="24" x2="34" y2="92" stroke="#cfc9bb" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="34" cy="92" r="5" fill="var(--accent)"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="deck-meta">
+          <div class="attempt-label">INTENTO <b id="attemptNum">1</b> / 6 · <span id="snippetSec">1</span>s</div>
+          <div class="cycle-note" id="cycleNote"></div>
+        </div>
+
+        <div class="pips" id="pips"></div>
+
+        <button class="play-btn" id="playBtn">▶ Reproducir clip</button>
+
+        <div class="guess-row">
+          <input class="guess-input" id="guessInput" placeholder="Escribí el nombre de la canción..." autocomplete="off">
+          <button class="skip-btn" id="skipBtn">SALTAR →</button>
+          <div class="suggestions" id="suggestions" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="v" id="statStreak">0</div><div class="l">Racha</div></div>
+        <div class="stat"><div class="v" id="statBest">0</div><div class="l">Mejor racha</div></div>
+        <div class="stat"><div class="v" id="statPct">0%</div><div class="l">Aciertos</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIBRARY PANEL -->
+  <section id="panelLib" class="panel">
+
+    <details class="bulk-box">
+      <summary>📋 Pegar una lista de canciones (carga masiva)</summary>
+      <div class="bulk-body">
+        <p class="bulk-hint">Una canción por línea, formato <code>Título - Artista</code>:</p>
+        <textarea id="bulkInput" rows="5" placeholder="See You Again - Tyler, The Creator&#10;Paloma - Andrés Calamaro&#10;Rockstar - Duki"></textarea>
+        <button class="play-btn" id="bulkSearchBtn" style="margin-top:10px;">Buscar coincidencias</button>
+        <div id="bulkStatus" class="io-msg"></div>
+        <div id="bulkResults" class="bulk-results"></div>
+        <button class="play-btn" id="bulkAddBtn" style="display:none; margin-top:10px;">Agregar seleccionadas</button>
+      </div>
+    </details>
+
+    <div class="search-box">
+      <input id="searchInput" placeholder="Buscar canción o artista en Deezer...">
+    </div>
+    <div class="results" id="searchResults"></div>
+
+    <details class="bulk-box" id="libDetails">
+      <summary>
+        <span id="libTitle">🎵 Tu lista (0)</span>
+        <div class="lib-actions" onclick="event.stopPropagation()">
+          <button class="io-btn" id="exportBtn">⬇ Descargar</button>
+          <button class="io-btn" id="importBtn">⬆ Cargar</button>
+          <input type="file" id="importFile" accept="application/json" hidden>
+        </div>
+      </summary>
+      <div class="bulk-body">
+        <div id="ioMsg" class="io-msg"></div>
+        <div class="lib-list" id="libList"></div>
+      </div>
+    </details>
+  </section>
+</div>
+
+<!-- RESULT MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <img id="modalCover" src="" alt="">
+    <div class="result-tag" id="modalTag">¡GANASTE!</div>
+    <h2 id="modalTitle"></h2>
+    <div class="by" id="modalArtist"></div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modalReplay">▶ Tema completo</button>
+      <button class="btn-primary" id="modalNext">Siguiente</button>
+    </div>
+  </div>
+</div>
+
+<audio id="audioEl"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
