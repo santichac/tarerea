@@ -501,6 +501,19 @@ bulkAddBtn.onclick = () => {
   bulkMatches = [];
 };
 
+const clearBtn = document.getElementById('clearBtn');
+clearBtn.onclick = () => {
+  if(!playlist.length){ showIoMsg('La lista ya está vacía.', false); return; }
+  if(!confirm(`¿Borrar las ${playlist.length} canciones de tu lista? Esto no se puede deshacer.`)) return;
+  playlist = [];
+  playedIds = [];
+  savePlaylist(playlist);
+  savePlayed(playedIds);
+  renderLibList();
+  refreshPlayAvailability();
+  showIoMsg('Lista borrada.', true);
+};
+
 /* ---------------- EXPORT / IMPORT ---------------- */
 const exportBtn = document.getElementById('exportBtn');
 const importBtn = document.getElementById('importBtn');
